@@ -1,0 +1,61 @@
+# Dependencies and build output
+node_modules/
+vendor/
+dist/
+build/
+out/
+.next/
+.nuxt/
+.svelte-kit/
+coverage/
+
+# Local environments
+.env
+.env.*
+!.env.example
+!.env.sample
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Secrets and private material
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.csr
+*.jks
+*.keystore
+secrets.*
+credentials.*
+private/
+raw-source/
+client-source/
+production-logs/
+*.har
+
+# Archives and database exports
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# Case-study working notes that may contain sensitive context
+notes.md
+private-notes.md
+PROJECT_PREP_PROMPT.md

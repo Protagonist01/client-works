@@ -1,0 +1,69 @@
+# Sanitized configuration patterns for the Fruit Quality Prediction System.
+# This file is illustrative only. It is not copied from production config.
+
+backend:
+  runtime: python-serverless
+  framework: fastapi
+  health_check: /health
+  routes:
+    - method: POST
+      path: /predict/classify
+      purpose: image_classification
+    - method: POST
+      path: /predict/quality
+      purpose: quality_prediction
+    - method: GET
+      path: /predict/quality/curve
+      purpose: time_series_prediction
+    - method: GET
+      path: /history
+      purpose: prediction_history
+  environment:
+    DATABASE_URL: postgresql://USER:REDACTED_SECRET@CLIENT_SERVICE:5432/DATABASE?sslmode=require
+    MODEL_REGISTRY_USER: YOUR_MODEL_REGISTRY_USERNAME
+    MODEL_REGISTRY_TOKEN: REDACTED_SECRET
+    MODEL_CACHE_DIR: /tmp/model_cache
+
+frontend:
+  runtime: static_site
+  build_command: npm run build
+  output_directory: build
+  environment:
+    REACT_APP_API_URL: YOUR_API_URL
+  rewrites:
+    - source: /*
+      destination: /index.html
+
+model_artifacts:
+  classifier:
+    type: image_classifier
+    architecture: MobileNetV2
+    deployment_format: ONNX
+    files:
+      - CLASSIFIER_MODEL_FILE.onnx
+      - CLASS_INDEX_MAPPING.json
+  regressor:
+    type: multi_output_regressor
+    architecture: RandomForestRegressor
+    files:
+      - REGRESSOR_MODEL_FILE.pkl
+      - FEATURE_SCALER.pkl
+
+database:
+  engine: postgresql
+  tables:
+    predictions:
+      fields:
+        - id
+        - model_type
+        - timestamp
+        - input_data
+        - output_data
+        - input_summary
+
+storage:
+  public_assets_bucket: EXAMPLE_BUCKET_NAME
+  notes:
+    - Do not store secrets in source control.
+    - Do not commit raw datasets or trained model binaries.
+    - Replace client-specific service names with placeholders in public materials.
