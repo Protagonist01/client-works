@@ -1,96 +1,121 @@
+<div align="center">
+
 # Client Works
 
-A central, NDA-safe portfolio of freelance and agency client work by Protagonist01. This repository showcases business outcomes, architecture decisions, sanitized implementation patterns, and visual evidence without publishing proprietary client source code.
+**A curated portfolio of freelance and agency projects by [Protagonist01](https://github.com/Protagonist01)**
 
-> Client names, private infrastructure details, credentials, raw source code, and protected business logic are intentionally excluded or anonymized.
+NDA-safe case studies showcasing business outcomes, architecture decisions, and engineering craft — without exposing proprietary source code.
 
-## Project Matrix
+![Portfolio](https://img.shields.io/badge/Portfolio-Case_Studies-1a1a2e?style=flat)
+![Status](https://img.shields.io/badge/Status-Active-2ecc71?style=flat)
+![Projects](https://img.shields.io/badge/Projects-2-8e44ad?style=flat)
 
-| Project | Industry | Tech Stack | Key Deliverable | Deep Dive |
-| --- | --- | --- | --- | --- |
-| Automated Testimony Operations System | Faith-based nonprofit | React, TypeScript, Tailwind CSS, Supabase, serverless APIs, AI summaries, third-party form and messaging integrations | Designed and developed an authenticated dashboard that reduced a manual workflow previously handled by 10 people over a week to one person in under an hour. | [Case study](automated-testimony-operations-system/README.md) |
-| Fruit Quality Prediction System | AgricTech, Research | FastAPI, React, Tailwind CSS, ONNX Runtime, scikit-learn, PostgreSQL, Vercel-style deployment | Full-stack ML web app for fruit ripeness classification, post-harvest quality prediction, charted forecasting, and prediction history. | [Case study](fruit-quality-prediction-system/README.md) |
+</div>
+
+---
+
+## Featured Projects
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### ⚙️ Automated Testimony Operations System
+
+![Testimony System](works/testimony.png)
+
+**Industry:** Faith-based Nonprofit
+
+![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat&logo=supabase&logoColor=white)
+
+Designed and developed an authenticated operations dashboard that reduced a manual workflow previously handled by **10 people over a week** to **one person in under an hour**.
+
+🔗 **[Read the full case study →](automated-testimony-operations-system/README.md)**
+
+</td>
+<td width="50%" valign="top">
+
+### 🍈 Fruit Quality Prediction System
+
+![Fruit Quality System](works/fq4.png)
+
+**Industry:** AgricTech · Research
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat&logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat&logo=tensorflow&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikitlearn&logoColor=white)
+
+Full-stack ML web app combining image-based ripeness classification (**90.10% accuracy**) with multi-output post-harvest quality forecasting (**R² > 0.99**).
+
+🔗 **[Read the full case study →](fruit-quality-prediction-system/README.md)**
+
+</td>
+</tr>
+</table>
+
+---
 
 ## Repository Structure
 
 ```text
 client-works/
-|-- README.md
-|-- .gitignore
-`-- project-name/
-    |-- README.md
-    |-- architecture.md
-    |-- scrubbed-config.example.yaml
-    `-- screenshots/
+├── README.md                          ← You are here
+├── works/                             ← Hero images for project cards
+│
+├── automated-testimony-operations-system/
+│   ├── README.md                      ← STAR-format case study
+│   ├── architecture.md                ← Sanitized architecture overview
+│   ├── scrubbed-config.example.md     ← Anonymized config patterns
+│   └── screenshots/                   ← Approved visual evidence
+│
+└── fruit-quality-prediction-system/
+    ├── README.md                      ← STAR-format case study
+    ├── architecture.md                ← Sanitized architecture overview
+    ├── scrubbed-config.example.yaml   ← Anonymized config patterns
+    └── screenshots/                   ← Approved visual evidence + demo GIF
 ```
 
-## What Each Case Study Should Include
+---
 
-Each project folder should be self-contained and safe to share publicly:
+<details>
+<summary>🔒 Safety & Redaction Policy</summary>
 
-| File or Folder | Purpose |
-| --- | --- |
-| `README.md` | STAR-format case study: Situation, Task, Action, Result |
-| `architecture.md` or `architecture.png` | Sanitized architecture overview with private service names removed |
-| `scrubbed-config.example.*` | Optional anonymized configuration, CI/CD, Docker, Terraform, or deployment sample |
-| `screenshots/` | Optional approved screenshots, GIFs, mockups, or redacted workflow captures |
-| `notes.md` | Optional private working notes; keep this ignored if it contains sensitive context |
+### What's excluded
 
-## Safety Rules
+- Raw proprietary client source code
+- Secrets, tokens, API keys, private URLs, client databases, production logs, or internal documentation
+- Real client names (unless the client approved public attribution)
+- Implementation internals beyond architecture notes and decision records
 
-- Do not upload raw proprietary client source code.
-- Do not include secrets, tokens, API keys, private URLs, client databases, production logs, or internal documentation.
-- Replace client names with neutral labels unless the client has approved public attribution.
-- Convert implementation details into architecture notes, generic snippets, and decision records.
-- Prefer outcomes over internals: performance gains, reliability improvements, delivery speed, adoption, revenue impact, or operational savings.
-- Get explicit permission before publishing real screenshots, logos, brand assets, or product names.
+### What's included
 
-## Case Study Template
+- Business outcomes with verified metrics
+- Sanitized architecture diagrams and data-flow overviews
+- Anonymized configuration patterns
+- Approved screenshots and demo media
+- Engineering decision rationale
 
-Use this outline in each project folder:
+> Client names, private infrastructure details, and protected business logic are intentionally excluded or anonymized throughout.
 
-```md
-# Project Name
+</details>
 
-## Summary
+<details>
+<summary>📁 Adding a New Project</summary>
 
-One or two sentences describing the client problem, your role, and the result without revealing protected information.
+Use the [project preparation prompt](PROJECT_PREP_PROMPT.md) inside the original project workspace to generate a sanitized case-study folder, then copy only the generated output into this repository.
 
-## Situation
+Each project folder should include:
 
-What business or technical problem existed before the work began?
+| File / Folder | Purpose |
+|---------------|---------|
+| `README.md` | STAR-format case study (Situation → Task → Action → Result) |
+| `architecture.md` | Sanitized architecture overview with private names removed |
+| `scrubbed-config.example.*` | Anonymized configuration, CI/CD, or deployment sample |
+| `screenshots/` | Approved screenshots, GIFs, mockups, or redacted captures |
 
-## Task
-
-What were you responsible for delivering?
-
-## Action
-
-What architecture, tooling, implementation strategy, tradeoffs, and engineering decisions mattered most?
-
-## Result
-
-What changed after delivery? Include verified metrics where available.
-
-## Tech Stack
-
-- Frontend:
-- Backend:
-- Database:
-- Infrastructure:
-- Integrations:
-
-## Evidence
-
-- Architecture: `architecture.md`
-- Screenshots: `screenshots/`
-- Sanitized examples: `scrubbed-config.example.*`
-
-## Redaction Notes
-
-List what was anonymized, removed, or generalized for public sharing.
-```
-
-## Preparing a New Project
-
-Use a private project-preparation prompt from inside the original project workspace. Then copy only the generated, sanitized case-study folder into this repository.
+</details>

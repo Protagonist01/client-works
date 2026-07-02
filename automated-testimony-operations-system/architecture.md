@@ -1,6 +1,6 @@
 # Architecture Overview
 
-This is a sanitized architecture summary for a private testimony operations dashboard. It describes boundaries and data flow without exposing proprietary source code, private service names, production URLs, credentials, or client-specific identifiers.
+Sanitized architecture overview of the testimony operations dashboard.
 
 ## System Diagram
 
@@ -61,4 +61,3 @@ flowchart LR
 - Rule-based categorization layered over raw form submissions.
 - Local persistence fallback for operational continuity.
 - Sanitized configuration through environment variables.
-

@@ -1,6 +1,6 @@
 # Sanitized Architecture Overview
 
-This project is a full-stack ML application for a confidential AgricTech/research client. The architecture separates user workflows, API orchestration, model inference, model artifact storage, and prediction persistence.
+Sanitized architecture overview of the fruit quality prediction system.
 
 ```mermaid
 flowchart LR

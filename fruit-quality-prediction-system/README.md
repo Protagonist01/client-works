@@ -1,21 +1,23 @@
 # Fruit Quality Prediction System
 
-NDA-safe case study for a confidential client project in AgricTech and research.
+![Fruit Quality Prediction System](../works/fq4.png)
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat&logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat&logo=tensorflow&logoColor=white)
+![ONNX](https://img.shields.io/badge/ONNX-005CED?style=flat&logo=onnx&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikitlearn&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
 
 ## Summary
 
-I designed and developed a full-stack machine learning system for fruit quality assessment and post-harvest prediction. The platform combines image-based ripeness classification with tabular quality forecasting, then exposes both models through a web application with prediction history, interactive charts, and deployment-ready infrastructure.
-
-The public version of this case study excludes proprietary source code, private service URLs, credentials, datasets, and client identifiers. It focuses on the engineering decisions, architecture, measurable outcomes, and approved visual evidence.
+Full-stack ML system that combines image-based fruit ripeness classification (90.10% accuracy) with multi-output post-harvest quality forecasting (R² > 0.99). The platform exposes both models through a web application with prediction history, interactive charts, and deployment-ready infrastructure.
 
 ## Situation
 
-The client needed a usable software system that could turn research-oriented fruit quality models into an accessible web workflow. The system had to support image classification, environmental/storage parameter prediction, and repeatable deployment without bundling heavy training assets directly into the web application.
-
-The project involved two complementary ML tasks:
-
-- Classifying fruit images into ripeness states: `unripe`, `ripe`, and `overripe`.
-- Predicting six post-harvest quality indicators from storage, packaging, and color inputs.
+A confidential AgricTech/research client needed to turn research-oriented fruit quality models into an accessible web workflow supporting image classification, environmental/storage parameter prediction, and repeatable deployment. The project involved two complementary ML tasks: classifying fruit images into ripeness states (`unripe`, `ripe`, `overripe`) and predicting six post-harvest quality indicators from storage, packaging, and color inputs.
 
 ## Task
 
@@ -29,18 +31,14 @@ My responsibility was to design and develop the whole system, including:
 - Deployment configuration.
 - Documentation and handoff material.
 
-The engagement is summarized publicly as a full-system design and development project for a confidential AgricTech/research client.
-
 ## Action
 
-I built a two-model architecture with separate responsibilities:
+- **Image classifier** — A MobileNetV2 model trained with transfer learning, then exported to ONNX for lightweight serverless inference.
+- **Quality regressor** — A scikit-learn Random Forest regressor for multi-output prediction of six quality parameters.
 
-- A MobileNetV2 image classifier trained with transfer learning, then exported to ONNX for lightweight serverless inference.
-- A scikit-learn Random Forest regressor for multi-output prediction of six quality parameters.
+I implemented a FastAPI backend with typed request/response schemas, dedicated prediction routes, health checks, diagnostics, and database-backed prediction history. The backend loads model artifacts from external model storage rather than committing large binaries into the deployable codebase.
 
-I implemented a FastAPI backend with typed request/response schemas, dedicated prediction routes, health checks, diagnostics, and database-backed prediction history. The backend was designed to load model artifacts from external model storage rather than committing large model binaries or training assets into the deployable application.
-
-I developed a React-style frontend that supports image upload, structured quality prediction inputs, charted degradation curves, and history viewing. The frontend calls the backend through a configurable API base URL so local and deployed environments can use the same application flow.
+I developed a React-style frontend that supports image upload, structured quality prediction inputs, charted degradation curves, and history viewing. The frontend calls the backend through a configurable API base URL so local and deployed environments share the same application flow.
 
 For deployment, I used a split frontend/backend architecture suitable for Vercel, with model artifacts hosted separately and PostgreSQL used for prediction history.
 
@@ -48,20 +46,25 @@ For deployment, I used a split frontend/backend architecture suitable for Vercel
 
 The delivered system turned research models into a usable web application with end-to-end workflows for classification, quality prediction, visualization, and history tracking.
 
-Approved model outcomes:
-
-| Model | Public-Safe Result |
-| --- | --- |
-| Image classifier | 90.10% held-out test accuracy |
-| Image classifier | 0.9013 macro F1 |
-| Regressor | R2 above 0.99 for all six targets on the held-out test set |
-| Regressor | Six simultaneous targets: weight loss, WVTR, O2, CO2, RH, and firmness |
+> | 📊 Metric | Value |
+> |-----------|-------|
+> | Image classifier accuracy | **90.10%** |
+> | Image classifier F1 (macro) | **0.9013** |
+> | Regressor R² (all 6 targets) | **> 0.99** |
+> | Simultaneous prediction targets | **6** (weight loss, WVTR, O₂, CO₂, RH, firmness) |
 
 The architecture also reduced deployment risk by exporting the classifier to ONNX and keeping heavyweight model artifacts outside the application source tree.
 
+![Demo](screenshots/feijoa-quality-video%20(1).gif)
+*Full application demo — classification, quality prediction, and charted forecasting*
+
+| ![Classification](screenshots/fq1.png) | ![Quality Prediction](screenshots/fq2.png) | ![Prediction Curve](screenshots/fq3.png) |
+|:---:|:---:|:---:|
+| *Image classification* | *Quality prediction results* | *35-day quality curve* |
+
 ## Tech Stack
 
-| Layer | Technology |
+| ⚙️ Layer | 🛠 Technology |
 | --- | --- |
 | Frontend | React-style static frontend, Tailwind CSS, Axios, Recharts |
 | Backend | Python, FastAPI, Pydantic, SQLAlchemy |
@@ -93,7 +96,10 @@ See [architecture.md](architecture.md) for the sanitized architecture diagram.
 | Store prediction history in PostgreSQL | Supported auditability and repeat usage without relying on frontend-only state. |
 | Make API URL environment-driven | Allowed the same frontend build pattern to work across local and deployed environments. |
 
-## Evidence
+<details>
+<summary>📋 Evidence & Redaction Notes</summary>
+
+### Evidence
 
 Approved public evidence included in this case-study folder:
 
@@ -103,7 +109,7 @@ Approved public evidence included in this case-study folder:
 
 The case study intentionally does not include raw source files, datasets, trained model binaries, notebooks, secrets, logs, or private deployment URLs.
 
-## Redaction Notes
+### Redaction Notes
 
 The following items were excluded for safety:
 
@@ -116,3 +122,5 @@ The following items were excluded for safety:
 - Private deployment URLs, account names, and tokens.
 
 Unknown or sensitive details are represented with neutral placeholders such as `Confidential Client`, `CLIENT_SERVICE`, `YOUR_API_URL`, `REDACTED_SECRET`, and `EXAMPLE_BUCKET_NAME`.
+
+</details>
